@@ -337,6 +337,17 @@ function searchProducts() {
 
         card.appendChild(name);
 
+        const details = document.createElement("div");
+details.style.cssText =
+    "color:#68776f;font-size:12px;margin:8px 0 12px;";
+
+details.textContent =
+    product.brand + " · " +
+    product.category + " · EAN: " +
+    product.barcode;
+
+card.appendChild(details);
+
         offers.forEach((offer, index) => {
             const row = document.createElement("div");
             row.className = "offer" + (index === 0 ? " best" : "");
