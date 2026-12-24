@@ -1,5 +1,5 @@
 
-const products = [
+window.products = [
     {
         id: 1,
         barcode: "8600000000011",
