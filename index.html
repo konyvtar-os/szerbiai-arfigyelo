@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c32">
+    <title>Szerbiai Árfigyelő</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #24352e;
+        }
+
+        header {
+            background: #123c32;
+            color: white;
+            padding: 25px 20px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #c8ddd3;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #0000000c;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d5dfd9;
+            border-radius: 9px;
+            font-size: 16px;
+            margin: 12px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #16845c;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #116b49;
+        }
+
+        .shops {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .shop {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 25px;
+            color: #68776f;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .shops {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 Szerbiai Árfigyelő</h1>
+    <p>Találd meg, hol vásárolhatsz olcsóbban!</p>
+</header>
+
+<main>
+
+    <section class="search-box">
+        <h2>Mit szeretnél vásárolni?</h2>
+
+        <input
+            type="text"
+            id="product"
+            placeholder="Pl. tej, kávé, mosópor..."
+        >
+
+        <button onclick="searchProduct()">
+            Termék keresése
+        </button>
+    </section>
+
+    <h2>Üzletek</h2>
+
+    <section class="shops">
+        <div class="shop">🛍️ Maxi</div>
+        <div class="shop">🛍️ Idea</div>
+        <div class="shop">🛍️ Lidl</div>
+        <div class="shop">🛍️ Aman</div>
+        <div class="shop">🛍️ Univerexport</div>
+        <div class="shop">🛍️ DM</div>
+        <div class="shop">🛍️ Lilly</div>
+    </section>
+
+    <p class="info">
+        Szerbiai Árfigyelő – fejlesztés alatt.
+    </p>
+
+</main>
+
+<script>
+    function searchProduct() {
+        const product = document
+            .getElementById("product")
+            .value.trim();
+
+        if (!product) {
+            alert("Írd be, mit szeretnél keresni!");
+            return;
+        }
+
+        alert("Keresett termék: " + product);
+    }
+</script>
+
+</body>
+</html>
