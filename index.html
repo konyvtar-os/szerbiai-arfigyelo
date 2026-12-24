@@ -3,7 +3,7 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c32">
 <title>Szerbiai Árfigyelő</title>
 
@@ -13,14 +13,14 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f3f6f4;
+    background: #f2f5f3;
     color: #24352e;
 }
 
 header {
     background: #123c32;
     color: white;
-    padding: 25px 20px;
+    padding: 22px 18px;
 }
 
 .top {
@@ -30,53 +30,43 @@ header {
     gap: 10px;
 }
 
-header h1 { margin: 0; font-size: 25px; }
-header p { color: #c8ddd3; }
+h1 { margin: 0; font-size: 25px; }
+header p { color: #c8ddd3; margin-bottom: 0; }
 
 .lang button {
-    width: auto;
-    padding: 9px 12px;
     background: #31594c;
-    margin-left: 4px;
+    color: white;
+    border: 0;
+    padding: 9px 12px;
+    border-radius: 7px;
 }
 
-.lang button.active {
-    background: #16845c;
-}
+.lang button.active { background: #16845c; }
 
 main {
     max-width: 850px;
-    margin: 30px auto;
-    padding: 0 18px;
+    margin: 25px auto;
+    padding: 0 15px;
 }
 
 .card {
     background: white;
-    padding: 22px;
+    padding: 20px;
     border-radius: 14px;
-    box-shadow: 0 3px 15px #0000000c;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #00000009;
 }
 
-input {
+h2 { font-size: 19px; }
+
+input[type="text"] {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     border: 1px solid #d5dfd9;
     border-radius: 9px;
     font-size: 16px;
-    margin: 12px 0;
+    margin: 8px 0;
 }
-
-button {
-    padding: 14px;
-    background: #16845c;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.search-button { width: 100%; }
 
 .shops {
     display: grid;
@@ -84,23 +74,103 @@ button {
     gap: 12px;
 }
 
-.shop {
-    background: white;
-    padding: 20px 10px;
-    border-radius: 12px;
-    text-align: center;
+.shop-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #f3f6f4;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.shop-option input {
+    accent-color: #16845c;
+    width: 17px;
+    height: 17px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.search-button {
+    width: 100%;
+    background: #16845c;
+    color: white;
+    border: 0;
+    padding: 15px;
+    border-radius: 9px;
     font-weight: bold;
-    border: 1px solid #e5ebe7;
+    margin-top: 10px;
 }
 
-.info {
-    margin-top: 25px;
-    color: #68776f;
-    font-size: 13px;
+.search-button:hover { background: #116b49; }
+
+.result-card {
+    background: white;
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 14px;
+    border: 1px solid #e2e9e4;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.offer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-top: 1px solid #edf0ee;
+    gap: 10px;
+}
+
+.offer.best {
+    background: #e9f7ef;
+    border-radius: 8px;
+    color: #116b49;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.best-label {
+    font-size: 11px;
+    display: block;
+    margin-top: 3px;
+}
+
+.note {
+    background: #fff4d9;
+    padding: 12px;
+    border-radius: 8px;
+    color: #775817;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.empty {
     text-align: center;
+    padding: 30px 15px;
+    color: #68776f;
 }
 
-@media (min-width: 600px) {
+footer {
+    text-align: center;
+    color: #829087;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(min-width:600px) {
     .shops { grid-template-columns: repeat(4, 1fr); }
 }
 </style>
@@ -112,100 +182,235 @@ button {
     <div class="top">
         <h1>🛒 Árfigyelő</h1>
         <div class="lang">
-            <button id="hu" class="active" onclick="setLanguage('hu')">HU</button>
-            <button id="sr" onclick="setLanguage('sr')">SR</button>
+            <button id="hu" onclick="setLanguage('hu')">🇭🇺 HU</button>
+            <button id="sr" onclick="setLanguage('sr')">🇷🇸 SR</button>
         </div>
     </div>
-    <p id="subtitle">Találd meg, hol vásárolhatsz olcsóbban!</p>
+    <p id="subtitle"></p>
 </header>
 
 <main>
 
+    <div class="note" id="demoNote"></div>
+
     <section class="card">
-        <h2 id="searchTitle">Mit szeretnél vásárolni?</h2>
+        <h2 id="searchTitle"></h2>
 
-        <input id="product"
-            type="text"
-            placeholder="Pl. tej, kávé, mosópor...">
+        <input type="text" id="product"
+            placeholder="">
 
-        <button class="search-button"
-            id="searchButton"
-            onclick="searchProduct()">
-            Termék keresése
-        </button>
+        <h2 id="shopsTitle"></h2>
+
+        <div class="shops" id="shopFilters">
+            <label class="shop-option"><input type="checkbox" value="Maxi" checked> Maxi</label>
+            <label class="shop-option"><input type="checkbox" value="Idea" checked> Idea</label>
+            <label class="shop-option"><input type="checkbox" value="Lidl" checked> Lidl</label>
+            <label class="shop-option"><input type="checkbox" value="Aman" checked> Aman</label>
+            <label class="shop-option"><input type="checkbox" value="Univerexport" checked> Univerexport</label>
+            <label class="shop-option"><input type="checkbox" value="dm" checked> dm</label>
+            <label class="shop-option"><input type="checkbox" value="Lilly" checked> Lilly</label>
+        </div>
+
+        <button class="search-button" id="searchButton"
+            onclick="searchProducts()"></button>
     </section>
 
-    <h2 id="shopsTitle">Üzletek</h2>
-
-    <section class="shops">
-        <div class="shop">🛍️ Maxi</div>
-        <div class="shop">🛍️ Idea</div>
-        <div class="shop">🛍️ Lidl</div>
-        <div class="shop">🛍️ Aman</div>
-        <div class="shop">🛍️ Univerexport</div>
-        <div class="shop">🛍️ dm</div>
-        <div class="shop">🛍️ Lilly</div>
+    <section>
+        <h2 id="resultsTitle"></h2>
+        <div id="results"></div>
     </section>
-
-    <p class="info" id="footer">
-        Szerbiai Árfigyelő – fejlesztés alatt.
-    </p>
 
 </main>
+
+<footer id="footer"></footer>
 
 <script>
 const translations = {
     hu: {
-        subtitle: "Találd meg, hol vásárolhatsz olcsóbban!",
-        searchTitle: "Mit szeretnél vásárolni?",
+        subtitle: "Hasonlítsd össze az üzletek árait!",
+        demo: "⚠️ DEMÓ: Az árak tesztadatok, nem valódi bolti árak!",
+        search: "Mit szeretnél vásárolni?",
         placeholder: "Pl. tej, kávé, mosópor...",
-        searchButton: "Termék keresése",
-        shopsTitle: "Üzletek",
-        footer: "Szerbiai Árfigyelő – fejlesztés alatt.",
-        empty: "Írd be, mit szeretnél keresni!",
-        result: "Keresett termék: "
+        shops: "Mely üzleteket vizsgáljuk?",
+        button: "Árak összehasonlítása",
+        results: "Árösszehasonlítás",
+        best: "LEGOLCSÓBB",
+        noResults: "Nincs találat. Próbálj másik terméket vagy válassz több üzletet!",
+        noShops: "Válassz ki legalább egy üzletet!",
+        footer: "Szerbiai Árfigyelő – 0.3 tesztverzió",
+        currency: "RSD"
     },
     sr: {
-        subtitle: "Pronađi gde možeš kupovati jeftinije!",
-        searchTitle: "Šta želiš da kupiš?",
+        subtitle: "Uporedi cene u prodavnicama!",
+        demo: "⚠️ DEMO: Cene su probni podaci, nisu stvarne cene!",
+        search: "Šta želiš da kupiš?",
         placeholder: "Npr. mleko, kafa, deterdžent...",
-        searchButton: "Pretraži proizvode",
-        shopsTitle: "Prodavnice",
-        footer: "Srpski cenovnik – u izradi.",
-        empty: "Unesi šta želiš da pretražiš!",
-        result: "Traženi proizvod: "
+        shops: "Koje prodavnice da uporedimo?",
+        button: "Uporedi cene",
+        results: "Poređenje cena",
+        best: "NAJJEFTINIJE",
+        noResults: "Nema rezultata. Probaj drugi proizvod ili izaberi više prodavnica!",
+        noShops: "Izaberi najmanje jednu prodavnicu!",
+        footer: "Srpski cenovnik – verzija 0.3",
+        currency: "RSD"
     }
 };
 
+const shops = [
+    "Maxi", "Idea", "Lidl", "Aman",
+    "Univerexport", "dm", "Lilly"
+];
+
+// DEMÓ ADATOK – KÉSŐBB VALÓDI ADATFORRÁSOKRA CSERÉLJÜK!
+const products = [
+    {
+        hu: "Tej – 1 liter",
+        sr: "Mleko – 1 litar",
+        keywords: ["tej", "mleko"],
+        offers: [
+            ["Maxi", 139.99],
+            ["Idea", 134.99],
+            ["Lidl", 129.99],
+            ["Aman", 144.99],
+            ["Univerexport", 132.99]
+        ]
+    },
+    {
+        hu: "Kávé – 200 gramm",
+        sr: "Kafa – 200 grama",
+        keywords: ["kávé", "kafa"],
+        offers: [
+            ["Maxi", 399.99],
+            ["Idea", 379.99],
+            ["Lidl", 349.99],
+            ["Aman", 389.99],
+            ["Univerexport", 369.99]
+        ]
+    },
+    {
+        hu: "Mosópor – 2 kg",
+        sr: "Deterdžent – 2 kg",
+        keywords: ["mosópor", "deterdžent", "mosopor"],
+        offers: [
+            ["Maxi", 499.99],
+            ["Idea", 479.99],
+            ["Lidl", 459.99],
+            ["dm", 519.99],
+            ["Lilly", 509.99]
+        ]
+    }
+];
+
+let currentLanguage = "hu";
+
 function setLanguage(language) {
+    currentLanguage = language;
     const t = translations[language];
 
     document.documentElement.lang = language;
     document.getElementById("subtitle").textContent = t.subtitle;
-    document.getElementById("searchTitle").textContent = t.searchTitle;
+    document.getElementById("demoNote").textContent = t.demo;
+    document.getElementById("searchTitle").textContent = t.search;
     document.getElementById("product").placeholder = t.placeholder;
-    document.getElementById("searchButton").textContent = t.searchButton;
-    document.getElementById("shopsTitle").textContent = t.shopsTitle;
+    document.getElementById("shopsTitle").textContent = t.shops;
+    document.getElementById("searchButton").textContent = t.button;
+    document.getElementById("resultsTitle").textContent = t.results;
     document.getElementById("footer").textContent = t.footer;
 
     document.getElementById("hu").classList.toggle("active", language === "hu");
     document.getElementById("sr").classList.toggle("active", language === "sr");
 
     localStorage.setItem("language", language);
+    searchProducts();
 }
 
-function searchProduct() {
-    const language = localStorage.getItem("language") || "hu";
-    const product = document.getElementById("product").value.trim();
-    const t = translations[language];
+function searchProducts() {
+    const t = translations[currentLanguage];
 
-    if (!product) {
-        alert(t.empty);
+    const query = document.getElementById("product")
+        .value.trim().toLocaleLowerCase();
+
+    const selectedShops = Array.from(
+        document.querySelectorAll("#shopFilters input:checked")
+    ).map(input => input.value);
+
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    if (selectedShops.length === 0) {
+        results.innerHTML = `<div class="empty">${t.noShops}</div>`;
         return;
     }
 
-    alert(t.result + product);
+    const matchingProducts = products.filter(product => {
+        const searchable = [
+            product.hu,
+            product.sr,
+            ...product.keywords
+        ].join(" ").toLocaleLowerCase();
+
+        return !query || searchable.includes(query);
+    });
+
+    let found = 0;
+
+    matchingProducts.forEach(product => {
+        const offers = product.offers
+            .filter(offer => selectedShops.includes(offer[0]))
+            .sort((a, b) => a[1] - b[1]);
+
+        if (offers.length === 0) return;
+
+        found++;
+
+        const card = document.createElement("div");
+        card.className = "result-card";
+
+        const name = document.createElement("div");
+        name.className = "product-name";
+        name.textContent = product[currentLanguage];
+
+        card.appendChild(name);
+
+        offers.forEach((offer, index) => {
+            const row = document.createElement("div");
+            row.className = "offer" + (index === 0 ? " best" : "");
+
+            const shop = document.createElement("span");
+            shop.textContent = offer[0];
+
+            const priceBox = document.createElement("span");
+            priceBox.className = "price";
+            priceBox.textContent =
+                offer[1].toFixed(2) + " " + t.currency;
+
+            if (index === 0) {
+                const label = document.createElement("small");
+                label.className = "best-label";
+                label.textContent = "★ " + t.best;
+                priceBox.appendChild(label);
+            }
+
+            row.appendChild(shop);
+            row.appendChild(priceBox);
+            card.appendChild(row);
+        });
+
+        results.appendChild(card);
+    });
+
+    if (found === 0) {
+        results.innerHTML = `<div class="empty">${t.noResults}</div>`;
+    }
 }
+
+document.querySelectorAll("#shopFilters input")
+    .forEach(input => {
+        input.addEventListener("change", searchProducts);
+    });
+
+document.getElementById("product")
+    .addEventListener("input", searchProducts);
 
 setLanguage(localStorage.getItem("language") || "hu");
 </script>
